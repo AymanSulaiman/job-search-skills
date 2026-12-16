@@ -1,0 +1,15 @@
+{
+  "name": "aymansulaiman-job-search",
+  "description": "Claude skills for job seekers, by Ayman Sulaiman",
+  "owner": {
+    "name": "Ayman Sulaiman",
+    "url": "https://github.com/AymanSulaiman"
+  },
+  "plugins": [
+    {
+      "name": "job-search-skills",
+      "source": "./",
+      "description": "Tailor a resume to a job description, track applications, and run mock interviews."
+    }
+  ]
+}

@@ -10,9 +10,39 @@ Claude skills for the repetitive parts of a job search. Each one is a plain `SKI
 
 ## Install
 
-**Claude apps:** download the `.skill` file for the skill you want from [`dist/`](dist) and add it as a skill in Claude. Skills need to be enabled for your account or organization.
+### Claude Code
 
-**Claude Code:** copy the skill's folder into `~/.claude/skills/` (or `.claude/skills/` inside a project).
+Install all three skills as one plugin. In a Claude Code session:
+
+```
+/plugin install job-search-skills --marketplace AymanSulaiman/job-search-skills
+```
+
+On older versions of Claude Code, add the marketplace first, then install:
+
+```
+/plugin marketplace add AymanSulaiman/job-search-skills
+/plugin install job-search-skills@aymansulaiman-job-search
+```
+
+The same commands work from your shell as `claude plugin ...`. The skills then run as `/job-search-skills:tailor-resume`, `/job-search-skills:application-tracker` and `/job-search-skills:mock-coding-interview`, and Claude also picks them up on its own when a task matches. To get updates later, run `/plugin marketplace update aymansulaiman-job-search`.
+
+### Claude app (web, desktop and mobile)
+
+Upload each skill you want as a ZIP file:
+
+1. Download the ZIP for the skill:
+   [tailor-resume.zip](https://github.com/AymanSulaiman/job-search-skills/raw/main/dist/tailor-resume.zip) ·
+   [application-tracker.zip](https://github.com/AymanSulaiman/job-search-skills/raw/main/dist/application-tracker.zip) ·
+   [mock-coding-interview.zip](https://github.com/AymanSulaiman/job-search-skills/raw/main/dist/mock-coding-interview.zip)
+2. In Claude, open **Customize > Skills** and upload the ZIP. Don't unzip it first.
+3. Make sure the skill is switched on.
+
+Skills need code execution turned on: in **Settings > Capabilities** on Free, Pro and Max plans, or by an owner in organization settings on Team and Enterprise plans. Skills you add in the Claude app also load in Claude Code when you sign in with the same account, so you only need one of these two routes.
+
+### Manual install for Claude Code
+
+Copy a skill's folder into `~/.claude/skills/`, or `.claude/skills/` inside a project:
 
 ```bash
 git clone https://github.com/AymanSulaiman/job-search-skills
@@ -32,7 +62,7 @@ cp -r job-search-skills/skills/tailor-resume ~/.claude/skills/
 
 ## Changing a skill
 
-Edit the `SKILL.md`, then run `./package.sh` to rebuild the files in `dist/`.
+Edit the `SKILL.md`, run `./package.sh` to rebuild the ZIPs in `dist/`, bump `version` in `.claude-plugin/plugin.json` so Claude Code users get the update, and run `claude plugin validate .` before pushing.
 
 ## License
 

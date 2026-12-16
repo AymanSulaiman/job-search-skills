@@ -1,0 +1,13 @@
+{
+  "name": "job-search-skills",
+  "version": "1.0.0",
+  "description": "Skills for the repetitive parts of a job search: tailor a resume to a job description, track applications, and run mock interviews.",
+  "author": {
+    "name": "Ayman Sulaiman",
+    "url": "https://github.com/AymanSulaiman"
+  },
+  "homepage": "https://github.com/AymanSulaiman/job-search-skills",
+  "repository": "https://github.com/AymanSulaiman/job-search-skills",
+  "license": "MIT",
+  "keywords": ["job-search", "resume", "interview", "career"]
+}
