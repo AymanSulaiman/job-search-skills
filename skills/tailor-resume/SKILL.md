@@ -33,7 +33,8 @@ If any value above still contains `<...>`, ask the user for it in one message be
 3. Draft the tailored content (rules below).
 4. Apply it to the copy with the Docs connector (method below).
 5. Verify one page (check below). If it runs over, shorten the blurb or skills lines and re-check. Never change fonts, margins or spacing to make it fit.
-6. Reply with the linked file name, the headline, blurb and skills as plain text, and the gap analysis. Keep it short.
+6. If the application-tracker skill is installed, log or update this application in the tracker with the resume link, following that skill. Otherwise skip this step.
+7. Reply with the linked file name, the headline, blurb and skills as plain text, and the gap analysis. Keep it short.
 
 ## What to tailor
 
