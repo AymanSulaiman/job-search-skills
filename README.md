@@ -1,6 +1,6 @@
 # job-search-skills
 
-Four Claude skills for the repetitive parts of a job search. Each one is a plain `SKILL.md` file of instructions that Claude follows when the task comes up.
+Five Claude skills for the repetitive parts of a job search. Each one is a plain `SKILL.md` file of instructions that Claude follows when the task comes up.
 
 | Skill | What it does | Needs |
 | --- | --- | --- |
@@ -8,12 +8,13 @@ Four Claude skills for the repetitive parts of a job search. Each one is a plain
 | [application-tracker](skills/application-tracker/SKILL.md) | Keeps your own tracker of every application, as a CSV file or a Google Sheet it creates. Logs new applications, updates them as you hear back, and reports what is coming up and what has gone quiet. No outside template or service. | File access (Claude Code) or the Google Drive and Sheets connectors |
 | [follow-up](skills/follow-up/SKILL.md) | Finds applications and interview loops that have gone quiet, decides who to nudge and when, and drafts short follow-ups in your own voice: thank-yous, status checks, second nudges and feedback requests. Saves them as drafts and never sends. | Works with nothing connected; better with Gmail, Google Calendar and application-tracker |
 | [mock-coding-interview](skills/mock-coding-interview/SKILL.md) | Runs a timed mock round for a software, data or AI engineering interview. Reads the invite and recruiter emails, researches the company, plays the interviewer, then gives scored feedback and a practice plan. | Works with nothing connected; better with Gmail, Google Calendar and web search |
+| [mock-system-design](skills/mock-system-design/SKILL.md) | Runs a system design, pipeline design or AI system design mock in three formats: live design, take-home then panel presentation, or take-home then live review with a change request. Pushes back, changes a requirement midway, then scores you and gives a practice plan. | Works with nothing connected; better with Gmail, Google Calendar and web search |
 
 ## Install
 
 ### Claude Code
 
-Install all four skills as one plugin. In a Claude Code session:
+Install all five skills as one plugin. In a Claude Code session:
 
 ```
 /plugin install job-search-skills --marketplace AymanSulaiman/job-search-skills
@@ -26,7 +27,7 @@ On older versions of Claude Code, add the marketplace first, then install:
 /plugin install job-search-skills@aymansulaiman-job-search
 ```
 
-The same commands work from your shell as `claude plugin ...`. The skills then run as `/job-search-skills:tailor-resume`, `/job-search-skills:application-tracker`, `/job-search-skills:follow-up` and `/job-search-skills:mock-coding-interview`, and Claude also picks them up on its own when a task matches. To get updates later, run `/plugin marketplace update aymansulaiman-job-search`.
+The same commands work from your shell as `claude plugin ...`. The skills then run as `/job-search-skills:tailor-resume`, `/job-search-skills:application-tracker`, `/job-search-skills:follow-up`, `/job-search-skills:mock-coding-interview` and `/job-search-skills:mock-system-design`, and Claude also picks them up on its own when a task matches. To get updates later, run `/plugin marketplace update aymansulaiman-job-search`.
 
 ### Claude app (web, desktop and mobile)
 
@@ -36,7 +37,8 @@ Upload each skill you want as a ZIP file:
    [tailor-resume.zip](https://github.com/AymanSulaiman/job-search-skills/raw/main/dist/tailor-resume.zip) ·
    [application-tracker.zip](https://github.com/AymanSulaiman/job-search-skills/raw/main/dist/application-tracker.zip) ·
    [follow-up.zip](https://github.com/AymanSulaiman/job-search-skills/raw/main/dist/follow-up.zip) ·
-   [mock-coding-interview.zip](https://github.com/AymanSulaiman/job-search-skills/raw/main/dist/mock-coding-interview.zip)
+   [mock-coding-interview.zip](https://github.com/AymanSulaiman/job-search-skills/raw/main/dist/mock-coding-interview.zip) ·
+   [mock-system-design.zip](https://github.com/AymanSulaiman/job-search-skills/raw/main/dist/mock-system-design.zip)
 2. In Claude, open **Customize > Skills** and upload the ZIP. Don't unzip it first.
 3. Make sure the skill is switched on.
 
@@ -56,6 +58,7 @@ cp -r job-search-skills/skills/tailor-resume ~/.claude/skills/
 - **tailor-resume:** open its `SKILL.md` and fill in the "Your details" block: your name, the Google Doc ID of your base resume, the Drive folder your tailored copies go in, and your time zone. If you skip this, the skill asks for them the first time you use it. It expects a resume with a headline line, a short blurb and a three-line skills section; the skill says how to adapt if yours differs.
 - **application-tracker:** no setup. The first time you log an application it creates the tracker and tells you where it is. tailor-resume logs to it automatically when both are installed.
 - **follow-up:** no setup. Ask "who should I follow up with?" or name a company. It reads your recent sent mail to match your tone, and pairs with application-tracker to find what has gone quiet.
+- **mock-system-design:** no setup. Say "mock system design for my next round", name the company, or paste a take-home brief to rehearse the review.
 - **mock-coding-interview:** no setup. Say "run a mock interview for my next round" and it finds the interview on your calendar, or name the company and round yourself.
 
 ## What these skills will and will not do

@@ -112,6 +112,8 @@ If they say "go", start. Do not ask more than once.
 
 Default loops: SWE is coding, AI-assisted coding, system design, project deep dive, behavioral. DE is SQL, data processing in Python, pipeline design, project deep dive, behavioral. AIE is coding, AI system design, AI evaluation and debugging, project deep dive, behavioral. When research shows the company's real loop, use that order and those rounds instead.
 
+For System design, Pipeline design and AI system design rounds, and for any design take-home with a presentation or review, use the mock-system-design skill instead if it is installed.
+
 If the real round is not in the catalogue, build it from what the company and candidates describe and say what shape you chose.
 
 ## 4. Opening
