@@ -60,7 +60,7 @@ When the user asks how things stand, read the whole tracker and answer from it:
 
 - **Pipeline:** count of rows by status, active ones first.
 - **Coming up:** rows with a `next_date` in the next 14 days, soonest first.
-- **Needs a nudge:** rows in `Applied`, `Screening` or `Interviewing` with no update for 14 days or more. Suggest a follow-up or marking them `Ghosted`, and leave the choice to the user.
+- **Needs a nudge:** rows in `Applied`, `Screening` or `Interviewing` with no update for 14 days or more. Suggest a follow-up (with the follow-up skill if installed) or marking them `Ghosted`, and leave the choice to the user.
 - **Response rate:** of the applications at least three weeks old, the share that reached `Screening` or beyond, and the same split by `source` if there are enough rows to mean anything.
 
 Keep the report short. Offer a chart or a fuller breakdown only if the user wants one.
