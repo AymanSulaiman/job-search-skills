@@ -56,7 +56,7 @@ One document, in this order. Keep each section tight; it is a reference, not an 
 - Make it a document the user can keep, edit and open on another device: the app's document type if one is available, otherwise a Markdown file saved where they keep their job search files (next to the tracker if there is one). Name it `Interview brief - <Company> - <Round> - <YYYY-MM-DD>`.
 - Reply with the link or file, then three lines: when the interview is, the one thing most worth preparing, and every `[confirm]` item they need to check.
 - If the application-tracker skill is installed, add a `note` event to this application linking the brief.
-- Offer a mock of this round with the mock-coding-interview or mock-system-design skill if installed.
+- Offer a mock of this round with the mock-coding-interview or mock-system-design skill, and a study guide for the gaps with the study-guide skill, if installed.
 
 ## Limits
 
