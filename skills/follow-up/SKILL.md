@@ -11,7 +11,7 @@ Find the applications and interview loops that have gone quiet, decide who to nu
 
 If the user named a company or person, work on that one. Otherwise build the list:
 
-- **From the tracker:** if the application-tracker skill is installed, read the tracker and take every row in `Applied`, `Screening`, `Interviewing` or `Take-home` whose `last_update` is older than the wait times below.
+- **From the tracker:** if the application-tracker skill is installed, read the user's `tracker.json` and take every application in one of its `settings.active_stages` whose `last_update` is older than the wait times below.
 - **From email:** if a mail connector is available, search the last 60 days for threads with recruiters, hiring managers and scheduling tools where the last message is the user's, or where the other side promised something ("we'll be in touch by Friday") and that date has passed. Read each thread in full before judging it; search previews can miss the newest message.
 - **From the calendar:** if a calendar connector is available, find interviews in the last 30 days with no thank-you or reply in mail since.
 
@@ -24,8 +24,8 @@ Draft a nudge only when the wait has passed. Count business days from the user's
 | Situation | First nudge | Second nudge | Then |
 | --- | --- | --- | --- |
 | Thank-you after an interview | Same or next business day | None | Treat as the round's start for the row below |
-| Applied, no response, with a named contact | 7 business days | 7 business days later, to a different person if there is one | Mark `Ghosted` |
-| After a recruiter screen or interview, no word | 5 business days, or 1 business day after the date they gave | 5 business days later | Mark `Ghosted` or close it |
+| Applied, no response, with a named contact | 7 business days | 7 business days later, to a different person if there is one | Mark it ghosted in the tracker |
+| After a recruiter screen or interview, no word | 5 business days, or 1 business day after the date they gave | 5 business days later | Mark it ghosted or close it |
 | Take-home or assessment submitted, no word | 5 business days | 5 business days later | Close it |
 | Scheduling or paperwork question unanswered | 2 business days | 2 business days later | Ask the user how to proceed |
 | Rejected, asking for feedback | Within 2 business days of the rejection | None | Close it |
@@ -67,7 +67,7 @@ For each nudge, show the draft and say in one line who it goes to, why now, and 
 - If a mail connector can create drafts, save each one as a draft: a reply in the existing thread for same-person nudges, a new email for a different person. Tell the user where the drafts are. Never send.
 - Copy recipient addresses only from the full thread, never from search previews.
 - If no mail connector is available, give each draft as plain text ready to paste, with the recipient and subject.
-- If the application-tracker skill is installed, update each row after the user confirms they sent it: `next_step` and `next_date` set to the next wait-time check, and a dated line in `notes`. Do not update the tracker for drafts that have not been sent.
+- If the application-tracker skill is installed, update each application after the user confirms they sent it: add a `follow-up` event, and set `next_step` and `next_date` to the next wait-time check. Do not update the tracker for drafts that have not been sent.
 
 ## Limits
 
